@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_biblioteca"
+        android:icon="@drawable/ic_library"
+        android:title="@string/my_library"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_recognize"
+        android:icon="@drawable/ic_mic"
+        android:title="@string/who_is_the_artist"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_playlists"
+        android:title="@string/playlists"
+        app:showAsAction="ifRoom" />
+
+</menu>

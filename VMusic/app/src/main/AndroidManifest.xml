@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissões Essenciais -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Permissão condicional para leitura de mídia -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Permissão legada para Android 12 e inferior -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.VMusic"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31"
+        tools:ignore="GoogleAppIndexingWarning">
+
+        <!-- Activity Principal -->
+        <activity
+            android:name=".view.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.VMusic"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Metadata para a Toolbar -->
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+
+        <!-- Biblioteca Activity -->
+        <activity
+            android:name=".view.BibliotecaActivity"
+            android:parentActivityName=".view.MainActivity"
+            android:theme="@style/Theme.VMusic"
+            android:exported="false" />
+
+        <!-- Playlists Activity -->
+        <activity
+            android:name=".view.PlaylistsActivity"
+            android:parentActivityName=".view.MainActivity"
+            android:theme="@style/Theme.VMusic"
+            android:exported="false" />
+
+        <!-- Playlist Songs Activity -->
+        <activity
+            android:name=".view.PlaylistSongsActivity"
+            android:parentActivityName=".view.PlaylistsActivity"
+            android:theme="@style/Theme.VMusic"
+            android:exported="false" />
+
+        <!-- Serviço de Música -->
+        <service
+            android:name=".servico.MusicService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+
+            <!-- Intent filter para ações de controle de mídia -->
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+
+        <!-- Metadata para suporte a áudio -->
+        <meta-data
+            android:name="android.media.music.AUDIO_BECOMING_NOISY"
+            android:value="android.media.AudioManager.ACTION_AUDIO_BECOMING_NOISY" />
+
+    </application>
+
+</manifest>
